@@ -118,6 +118,21 @@ test("repeated bash commands each get their own time, live or restored", () => {
 	for (const _ of [1, 2]) assert.deepEqual([make.bash(), make.bash(), make.bash()].map(stampOf), [time(T), time(T + 60_000), time(ran)]);
 });
 
+test("a bash command shows when it started, then when it ended, and keeps that after a redraw", (t) => {
+	t.mock.timers.enable({ apis: ["Date"], now: T });
+	handlers.user_bash({ command: "sleep 90" }, ctx());
+	const live = new Pi.BashExecutionComponent("sleep 90", tui);
+	const started = stampOf(live);
+	t.mock.timers.tick(90_000);
+	const running = stampOf(live);
+	live.setComplete(0, false);
+	assert.deepEqual([started, running, stampOf(live)], [time(T), time(T), time(T + 90_000)]);
+	// Pi saves a run with the time it ended.
+	entries.push({ type: "message", id: "slow", message: { role: "bashExecution", command: "sleep 90", timestamp: T + 90_000 } });
+	t.mock.timers.tick(60_000);
+	assert.deepEqual([stampOf(live), stampOf(make.bash("sleep 90"))], [time(T + 90_000), time(T + 90_000)]);
+});
+
 test("a reload never stamps twice, and closing the session leaves Pi's own drawing", () => {
 	start();
 	const component = make.user(iso(T));

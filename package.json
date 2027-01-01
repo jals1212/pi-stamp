@@ -17,7 +17,7 @@
   },
   "files": ["src", "extensions", "README.md", "CHANGELOG.md", "LICENSE"],
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.19"
   },
   "scripts": {
     "check": "tsc --noEmit",

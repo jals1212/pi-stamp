@@ -68,7 +68,7 @@ Any other text stays as written: `%d/%m %H.%M` shows `18/09 14.32`.
 - **User**: when the message was sent.
 - **Agent**: when the answer began.
 - **Tool**: when the agent finished asking for it. Until then, when the call appeared.
-- **Bash**: when the command was run.
+- **Bash**: when the command ended, the time Pi saves. While it runs, when it started.
 
 Times are in your local time zone.
 

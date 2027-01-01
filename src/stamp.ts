@@ -74,7 +74,7 @@ export function registerStamp(pi: ExtensionAPI, components: Components, settings
 	pi.on("session_compact", (_event, ctx) => read(ctx));
 	pi.on("session_tree", (_event, ctx) => read(ctx));
 	pi.on("message_end", (event) => times.assistantDone(event.message, Date.now()));
-	pi.on("user_bash", (event) => { times.bashStarted(event.command, Date.now()); });
+	pi.on("user_bash", (event) => { times.bashStarted(event.command); });
 	pi.on("session_shutdown", () => {
 		context = undefined;
 		if (shared.stamp === stamp) shared.stamp = undefined;

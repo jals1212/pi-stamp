@@ -37,7 +37,7 @@ const TOKENS: Record<string, (d: Date) => string> = {
 	"%": () => "%",
 };
 
-/** The text a format may put on the terminal: control characters (escape sequences, line breaks) are removed. */
+/** Removes control characters, so a format cannot run an escape sequence or break the line; the rest of a sequence stays as plain text. */
 export const printable = (text: string) => text.replace(/[\u0000-\u001f\u007f-\u009f]/g, "");
 
 /** An unknown `%x` stays as written, so a typo is visible. */

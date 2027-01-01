@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -61,6 +61,14 @@ test("the custom format opens a dialog and comes back to the menu; cancel keeps 
 	assert.equal(new Settings(settings.file).values.custom, "%H.%M");
 	await run(settings, [edit, (_l, done) => done()], "");
 	assert.equal(new Settings(settings.file).values.custom, "");
+});
+
+test("a change that cannot be saved is said to last for this session only", async () => {
+	const settings = fresh();
+	writeFileSync(settings.file, "{ nope");
+	const { notices } = await run(settings, [(list, done) => { list.change("clock", "12h"); done(); }]);
+	assert.deepEqual(notices, [`Could not save to ${settings.file}; the change applies to this session only.`]);
+	assert.equal(settings.values.clock, "12h");
 });
 
 test("outside the TUI the settings are shown as text", async () => {

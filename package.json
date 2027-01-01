@@ -1,6 +1,6 @@
 {
   "name": "pi-stamp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Message times in Pi: the time, and optionally the origin (user, agent, tool…), in the top-right corner of each message.",
   "license": "MIT",
   "author": "jals1212",
@@ -13,7 +13,8 @@
   "keywords": ["pi-package", "pi", "timestamp", "time", "messages"],
   "type": "module",
   "pi": {
-    "extensions": ["./extensions/stamp.ts"]
+    "extensions": ["./extensions/stamp.ts"],
+    "image": "https://raw.githubusercontent.com/jals1212/pi-stamp/main/assets/preview.png"
   },
   "files": ["src", "extensions", "README.md", "CHANGELOG.md", "LICENSE"],
   "engines": {

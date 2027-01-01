@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Source of assets/preview.png, the Pi package gallery preview (package.json pi.image).
+     Regenerate on macOS: qlmanage -t -s 1280 -o <dir> assets/preview.html, then
+     sips -c 640 1280 <dir>/preview.html.png --out assets/preview.png
+     (Quick Look renders a 1024px square page: the image is the band in its middle, hence the zoom and margin below).
+     Look: an airmail envelope. Cream paper, red and blue edge, a postmark with the time in red ink;
+     the chat is the postage stamp, perforated, and each message carries its time in the top-right corner. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { width: 100%; height: 1024px; overflow: hidden; background: #efe5d0; }
+  body { zoom: 0.8; }
+  body { width: 1280px; height: 640px; margin-top: 320px; position: relative; }
+  body {
+    color: #23304a;
+    font-family: "American Typewriter", Rockwell, "Courier New", serif;
+    display: flex; align-items: center; gap: 44px; padding: 0 56px 0 64px;
+    background: linear-gradient(115deg, #f6eedc 0%, #efe5d0 60%, #e6d9bf 100%);
+  }
+  .edge { position: absolute; left: 0; right: 0; height: 20px;
+    background: repeating-linear-gradient(-45deg, #b8322a 0 24px, #f6eedc 24px 40px, #2c4a7c 40px 64px, #f6eedc 64px 80px); }
+  .edge.top { top: 0; }
+  .edge.bottom { bottom: 0; }
+  .mark { position: absolute; left: 50px; top: 46px; }
+  .left { width: 500px; margin-top: 212px; position: relative; }
+  h1 { font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -1px; white-space: nowrap; }
+  h1 b { color: #b8322a; }
+  p { font-size: 24px; line-height: 1.4; color: #4a4f5c; margin-top: 16px; }
+  .tags { margin-top: 24px; display: flex; gap: 10px; }
+  .tags span { font: 600 17px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #9c2820;
+    border: 2px solid #b8322a; border-radius: 4px; padding: 8px 12px; white-space: nowrap; }
+  .shadow { position: relative; filter: drop-shadow(0 10px 18px rgba(60,40,10,.35)); }
+  .postage { width: 616px; height: 462px; padding: 24px; background: #fffdf7;
+    -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 22px) calc(100% - 22px) no-repeat,
+      radial-gradient(circle at center, transparent 6px, #000 6.6px) -11px -11px / 22px 22px; }
+  .chat { height: 100%; background: #17191f; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    font: 18px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: #dcdfe6; }
+  .msg { padding: 5px 14px 13px; }
+  .msg.user { background: #33353f; }
+  .msg.tool { background: #24332a; }
+  .time { text-align: right; color: #a9afbc; }
+  .ok { color: #86d79a; }
+</style>
+</head>
+<body>
+  <div class="edge top"></div>
+  <div class="edge bottom"></div>
+
+  <svg class="mark" width="560" height="220" viewBox="0 0 560 220" fill="none" aria-label="postmark: 14:32">
+    <defs>
+      <path id="over" d="M33 110 A77 77 0 0 1 187 110"/>
+      <path id="under" d="M21 110 A89 89 0 0 0 199 110"/>
+    </defs>
+    <g stroke="#b8322a" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M222 74 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M226 98 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M226 122 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M222 146 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+    </g>
+    <g transform="rotate(-9 110 110)">
+      <circle cx="110" cy="110" r="102" stroke="#b8322a" stroke-width="5"/>
+      <circle cx="110" cy="110" r="66" stroke="#b8322a" stroke-width="2.5"/>
+      <g fill="#b8322a" font-family="American Typewriter, Rockwell, serif" font-weight="700" text-anchor="middle">
+        <text font-size="19" letter-spacing="4"><textPath href="#over" startOffset="50%">MESSAGE</textPath></text>
+        <text font-size="19" letter-spacing="4"><textPath href="#under" startOffset="50%">TIME</textPath></text>
+        <text x="110" y="88" font-size="15" letter-spacing="2">FRI</text>
+        <text x="110" y="124" font-size="42">14:32</text>
+        <text x="110" y="148" font-size="15" letter-spacing="2">SEP 18</text>
+      </g>
+    </g>
+  </svg>
+
+  <div class="left">
+    <h1>pi-<b>stamp</b></h1>
+    <p>The time of each message in Pi, in the <span style="white-space:nowrap">top-right</span> corner of its box. And, if you want, who it is from.</p>
+    <div class="tags"><span>/stamp</span><span>24h · 12h</span><span>%H:%M</span><span>origin</span></div>
+  </div>
+
+  <div class="shadow"><div class="postage"><div class="chat">
+    <div class="msg user"><div class="time">user · 14:32</div>fix the failing test</div>
+    <div class="msg"><div class="time">agent · 14:32</div>I will run the suite first.</div>
+    <div class="msg tool"><div class="time">tool · 14:33</div>$ npm test  <span class="ok">✓ 19 passed</span></div>
+    <div class="msg"><div class="time">agent · 14:35</div>Fixed: every test passes.</div>
+  </div></div></div>
+</body>
+</html>

@@ -4,6 +4,8 @@ Each release of `pi-stamp`. Versions follow [semantic versioning](https://semver
 
 ## Unreleased
 
+## 0.1.1
+
 ### Added
 
 - 📮, pi-stamp's own emoji, and its preview image in the Pi package gallery (`pi.image`) and the README.

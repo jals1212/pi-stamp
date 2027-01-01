@@ -1,6 +1,6 @@
 {
   "name": "pi-stamp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Message times in Pi: the time, and optionally the origin (user, agent, tool…), in the top-right corner of each message.",
   "license": "MIT",
   "author": "jals1212",

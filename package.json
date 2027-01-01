@@ -1,0 +1,44 @@
+{
+  "name": "pi-stamp",
+  "version": "0.1.0",
+  "description": "Message times in Pi: the time, and optionally the origin (user, agent, tool…), in the top-right corner of each message.",
+  "license": "MIT",
+  "author": "jals1212",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jals1212/pi-stamp.git"
+  },
+  "homepage": "https://github.com/jals1212/pi-stamp#readme",
+  "bugs": "https://github.com/jals1212/pi-stamp/issues",
+  "keywords": ["pi-package", "pi", "timestamp", "time", "messages"],
+  "type": "module",
+  "pi": {
+    "extensions": ["./extensions/stamp.ts"]
+  },
+  "files": ["src", "extensions", "README.md", "CHANGELOG.md", "LICENSE"],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "npm run check && node --test \"tests/*.test.ts\""
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": { "optional": true },
+    "@earendil-works/pi-tui": { "optional": true }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.10.0",
+    "@earendil-works/pi-tui": "1.10.0",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

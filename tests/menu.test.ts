@@ -63,11 +63,11 @@ test("the custom format opens a dialog and comes back to the menu; cancel keeps 
 	assert.equal(new Settings(settings.file).values.custom, "");
 });
 
-test("a change that cannot be saved is said to last for this session only", async () => {
+test("a change that cannot be saved is reported as temporary", async () => {
 	const settings = fresh();
 	writeFileSync(settings.file, "{ nope");
 	const { notices } = await run(settings, [(list, done) => { list.change("clock", "12h"); done(); }]);
-	assert.deepEqual(notices, [`Could not save to ${settings.file}; the change applies to this session only.`]);
+	assert.deepEqual(notices, [`Could not save to ${settings.file}; the change applies until Pi reloads or changes session.`]);
 	assert.equal(settings.values.clock, "12h");
 });
 

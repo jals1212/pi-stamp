@@ -56,7 +56,7 @@ export class Settings {
 		this.#values = values as unknown as StampSettings;
 	}
 
-	/** Applies a value now and saves it. False: it applies to this session only, because the file could not be written (one that cannot be read or is not a JSON object is never overwritten). */
+	/** Applies a value now and saves it. False: it applies until Pi reloads or changes session, because the file could not be written (one that cannot be read or is not a JSON object is never overwritten). */
 	set<K extends keyof StampSettings>(key: K, value: StampSettings[K]): boolean {
 		const clean = key === "custom" ? printable(value as string).trim() : value;
 		this.#values = { ...this.#values, [key]: clean };

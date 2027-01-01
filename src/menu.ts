@@ -72,7 +72,7 @@ export function settingsText(settings: Settings): string {
 export async function openMenu(ctx: MenuCtx, settings: Settings, loadLib: () => Promise<TuiLib> = loadTuiLib): Promise<void> {
 	const { ui } = ctx;
 	const report = (saved: boolean | undefined) => {
-		if (saved === false) ui.notify?.(`Could not save to ${settings.file}; the change applies to this session only.`, "warning");
+		if (saved === false) ui.notify?.(`Could not save to ${settings.file}; the change applies until Pi reloads or changes session.`, "warning");
 	};
 	if (typeof ui.custom !== "function" || ctx.hasUI === false || (ctx.mode !== undefined && ctx.mode !== "tui")) {
 		ui.notify?.(settingsText(settings), "info");

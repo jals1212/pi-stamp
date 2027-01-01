@@ -36,7 +36,7 @@ searches, and Esc closes.
 | Custom format | Your own format, used instead of the three settings above | none |
 
 They are kept in `pi-stamp.json` in Pi's agent home (`~/.pi/agent` by default). Outside the interactive terminal, `/stamp`
-only shows them. A file that is not valid JSON is left alone: the defaults apply, and changes last for that session only.
+only shows them. A file that is not valid JSON is left alone: the defaults apply, and changes last until Pi reloads or changes session.
 
 ### Custom format
 

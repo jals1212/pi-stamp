@@ -13,7 +13,8 @@
   "keywords": ["pi-package", "pi", "timestamp", "time", "messages"],
   "type": "module",
   "pi": {
-    "extensions": ["./extensions/stamp.ts"]
+    "extensions": ["./extensions/stamp.ts"],
+    "image": "https://raw.githubusercontent.com/jals1212/pi-stamp/main/assets/preview.png"
   },
   "files": ["src", "extensions", "README.md", "CHANGELOG.md", "LICENSE"],
   "engines": {

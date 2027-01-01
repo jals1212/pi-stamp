@@ -1,4 +1,6 @@
-# pi-stamp
+# 📮 pi-stamp
+
+![pi-stamp: the time of each message in the top-right corner of its box](assets/preview.png)
 
 The time of each message in [Pi](https://github.com/earendil-works/pi), in the top-right corner of its box, and
 optionally who it is from.

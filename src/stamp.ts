@@ -62,7 +62,7 @@ export function registerStamp(pi: ExtensionAPI, components: Components, settings
 
 	const read = (ctx: ExtensionContext) => {
 		context = ctx;
-		times.session(() => ctx.sessionManager.getEntries());
+		times.session(() => ctx.sessionManager.buildContextEntries());
 	};
 	pi.on("session_start", (_event, ctx) => {
 		if (ctx.mode !== "tui") return;

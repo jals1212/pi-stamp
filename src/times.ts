@@ -15,14 +15,14 @@ export class Times {
 	#toolCalls = new Map<string, number>();
 	/** `!command` runs of this session that have not been drawn yet. */
 	#liveBash: { command: string; time: number }[] = [];
-	/** Saved bash entries already given to a component, so that a repeated command gets each of its times. */
-	#claimed = new Set<unknown>();
+	/** Bash command → how many of its runs are drawn, so that a repeated command gets each of its times. */
+	#drawnBash = new Map<string, number>();
 	#entries: () => readonly any[] = () => [];
 
-	/** A session was opened, or its chat rebuilt (compaction, tree navigation). */
+	/** A session was opened, or its chat rebuilt (compaction, tree navigation). `entries` are the ones Pi draws, in its order. */
 	session(entries: () => readonly any[]): void {
 		this.#entries = entries;
-		this.#claimed.clear();
+		this.#drawnBash.clear();
 		this.#toolCalls.clear();
 		for (const entry of entries()) {
 			if (entry.type === "message") this.assistantDone(entry.message, parse(entry.timestamp));
@@ -60,17 +60,16 @@ export class Times {
 	}
 
 	#bash(command: string): number | undefined {
+		const drawn = this.#drawnBash.get(command) ?? 0;
 		const live = this.#liveBash.findIndex((run) => run.command === command);
-		if (live >= 0) return this.#liveBash.splice(live, 1)[0].time;
-		const saved = this.#entries().filter((e) => e.type === "message" && e.message?.role === "bashExecution" && e.message.command === command);
-		let entry = saved.find((e) => !this.#claimed.has(e.id));
-		if (!entry && saved.length) {
-			// Every run was given out, so Pi is drawing the chat again (some settings do that without an event).
-			for (const e of saved) this.#claimed.delete(e.id);
-			entry = saved[0];
+		if (live >= 0) {
+			this.#drawnBash.set(command, drawn + 1);
+			return this.#liveBash.splice(live, 1)[0].time;
 		}
-		if (!entry) return undefined;
-		this.#claimed.add(entry.id);
-		return parse(entry.message.timestamp) ?? parse(entry.timestamp);
+		const saved = this.#entries().filter((e) => e.type === "message" && e.message?.role === "bashExecution" && e.message.command === command);
+		// Every run is drawn already, so Pi is drawing the chat again from the top (some settings do that without an event).
+		const index = drawn < saved.length ? drawn : 0;
+		this.#drawnBash.set(command, index + 1);
+		return parse(saved[index]?.message.timestamp) ?? parse(saved[index]?.timestamp);
 	}
 }

@@ -31,7 +31,7 @@ const make = {
 let settings: Settings;
 let handlers: Record<string, (event: any, ctx: any) => any>;
 let entries: any[];
-const ctx = () => ({ mode: "tui", ui: { theme: { fg: (_c: string, t: string) => `\x1b[90m${t}\x1b[39m` } }, sessionManager: { getEntries: () => entries } });
+const ctx = () => ({ mode: "tui", ui: { theme: { fg: (_c: string, t: string) => `\x1b[90m${t}\x1b[39m` } }, sessionManager: { getEntries: () => entries, buildContextEntries: () => entries } });
 function start() {
 	handlers = {};
 	registerStamp({ on: (n: string, h: any) => { handlers[n] = h; }, registerCommand() {} } as any, {
@@ -109,10 +109,13 @@ test("repeated bash commands each get their own time, live or restored", () => {
 	entries = [T, T + 60_000].map((timestamp, i) => ({ type: "message", id: `b${i}`, message: { role: "bashExecution", command: "ls", timestamp } }));
 	start();
 	assert.deepEqual([stampOf(make.bash()), stampOf(make.bash())], [time(T), time(T + 60_000)]);
+	const ran = Date.now();
 	handlers.user_bash({ command: "ls" }, ctx());
-	const now = time(Date.now());
-	assert.equal(stampOf(make.bash()), now);
-	assert.deepEqual([stampOf(make.bash()), stampOf(make.bash())], [time(T), time(T + 60_000)], "the chat drawn again");
+	const live = stampOf(make.bash());
+	assert.ok(live === time(ran) || live === time(Date.now()), live);
+	// Pi saves the run once it ends, and may then draw the chat again without an event.
+	entries.push({ type: "message", id: "live", message: { role: "bashExecution", command: "ls", timestamp: ran } });
+	for (const _ of [1, 2]) assert.deepEqual([make.bash(), make.bash(), make.bash()].map(stampOf), [time(T), time(T + 60_000), time(ran)]);
 });
 
 test("a reload never stamps twice, and closing the session leaves Pi's own drawing", () => {
